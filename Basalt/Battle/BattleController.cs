@@ -212,6 +212,8 @@ internal class BattleController(ActorsRegistry actors, JsonFileRepository<BestSc
             ? GameModes.DamagePerHit
             : null;
 
+    public bool HideDust => Run is { State: BattleState.Running } run && run.Request.GameMode.HidesDust();
+
     public void OnPlayerDamaged(int amount, int healthNow)
     {
         if (Run is not { State: BattleState.Running } run || run.Request.Mode == BattleMode.Record) return;
@@ -445,6 +447,7 @@ internal class BattleController(ActorsRegistry actors, JsonFileRepository<BestSc
         if (Run is not { State: BattleState.Running } run) return;
 
         var result = run.Score.Finish(survived, seconds, run.Request.Chart.End);
+        result = result with { Rank = ScoreKeeper.CapRank(result.Rank, run.Request.GameMode.RankCap()) };
         run.State = BattleState.Finished;
         Music.FadeOut();
         _moves.Reset();

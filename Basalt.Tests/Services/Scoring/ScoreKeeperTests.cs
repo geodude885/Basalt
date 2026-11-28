@@ -95,4 +95,19 @@ public class ScoreKeeperTests
     [InlineData(1, 500, "A+")]
     public void DamageDealtLiftsADefeatUpToAnAPlus(int taken, double dealt, string rank) =>
         Assert.Equal(rank, ScoreKeeper.Rank(false, taken, dealt, lasted: 0.1));
+
+    [Theory]
+    [InlineData("SS+", "A", "A")]
+    [InlineData("SS", "A", "A")]
+    [InlineData("A+", "A", "A")]
+    [InlineData("A", "A", "A")]
+    [InlineData("B+", "A", "B+")]
+    [InlineData("D", "A", "D")]
+    [InlineData("SS+", null, "SS+")]
+    public void ARankCapOnlyLowersBetterRanks(string rank, string? cap, string capped) =>
+        Assert.Equal(capped, ScoreKeeper.CapRank(rank, cap));
+
+    [Fact]
+    public void RanksBestFirstRunsFromHitlessToD() =>
+        Assert.Equal(["SS+", "SS", "S", "A+", "A", "B+", "B", "C+", "C", "D+", "D"], ScoreKeeper.RanksBestFirst);
 }

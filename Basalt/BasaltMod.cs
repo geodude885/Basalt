@@ -62,6 +62,7 @@ public class BasaltMod : MelonMod
         Logger.Debug($"[Init] actor patches: {ActorPatches.Apply(HarmonyInstance, Actors, Battle)} methods");
         Logger.Debug($"[Init] arena patches: {ArenaPatches.Apply(HarmonyInstance, Battle)} methods");
         Logger.Debug($"[Init] structure sound patches: {StructureSoundPatches.Apply(HarmonyInstance)} methods");
+        Logger.Debug($"[Init] structure break patches: {StructureBreakPatches.Apply(HarmonyInstance, Battle)} methods");
 
         foreach ((var text, var name, var description, var handler) in new (string, string, string, Action)[]
         {

@@ -52,6 +52,17 @@ public class ScoreKeeper
     private double _actorDamage;
     private int _launched;
 
+    public static IReadOnlyList<string> RanksBestFirst { get; } = [Hitless, .. Ranks.Select(r => r.Rank), "D+", "D"];
+
+    public static string CapRank(string rank, string? cap)
+    {
+        if (cap == null) return rank;
+
+        var position = RanksBestFirst.ToList().IndexOf(rank);
+        var capPosition = RanksBestFirst.ToList().IndexOf(cap);
+        return position >= 0 && capPosition >= 0 && position < capPosition ? cap : rank;
+    }
+
     public ScoreKeeper(string chart)
     {
         _chart = chart;

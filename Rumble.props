@@ -26,8 +26,8 @@
 		<Reference Include="UnityEngine.PhysicsModule">
 			<HintPath>$(Il2CppPath)\UnityEngine.PhysicsModule.dll</HintPath>
 		</Reference>
-		<Reference Include="UnityEngine.VRModule">
-			<HintPath>$(Il2CppPath)\UnityEngine.VRModule.dll</HintPath>
+		<Reference Include="UnityEngine.XRModule">
+			<HintPath>$(Il2CppPath)\UnityEngine.XRModule.dll</HintPath>
 		</Reference>
 		<Reference Include="UnityEngine.AudioModule">
 			<HintPath>$(Il2CppPath)\UnityEngine.AudioModule.dll</HintPath>

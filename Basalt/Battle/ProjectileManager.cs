@@ -136,6 +136,12 @@ internal class ProjectileManager(ActorsRegistry actors)
         _slidingStructures.Clear();
     }
 
+    public void UseSounds(StructureSounds sounds)
+    {
+        _effects.SpawnVolume = sounds.Spawn;
+        _effects.LaunchVolume = sounds.Flight;
+    }
+
     public void Forget()
     {
         _effects.Forget();

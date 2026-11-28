@@ -23,6 +23,9 @@ internal class MoveEffects
 
     private record Effects(string Move, List<AudioCall> Sounds, List<string> Visuals);
 
+    public float SpawnVolume { get; set; } = 1f;
+    public float LaunchVolume { get; set; } = 1f;
+
     public void PlaySpawnEffect(string structure, Vector3 floor, Quaternion facing)
     {
         if (!EnsureExists()) return;
@@ -31,11 +34,12 @@ internal class MoveEffects
         if (!_spawnEffects!.TryGetValue(structure, out var effects))
             _spawnEffects.TryGetValue("Ball", out effects);
 
-        PlayEffect(effects, floor, facing);
+        PlayEffect(effects, floor, facing, SpawnVolume);
     }
+
     public void PlayStraightEffect(Vector3 at, Quaternion facing)
     {
-        if (EnsureExists()) PlayEffect(_hitEffect, at, facing);
+        if (EnsureExists()) PlayEffect(_hitEffect, at, facing, LaunchVolume);
     }
 
     public void Forget()
@@ -44,7 +48,7 @@ internal class MoveEffects
         _hitEffect = null;
     }
 
-    private static void PlayEffect(Effects? effects, Vector3 at, Quaternion facing)
+    private static void PlayEffect(Effects? effects, Vector3 at, Quaternion facing, float volume)
     {
         if (effects == null) return;
 
@@ -53,7 +57,13 @@ internal class MoveEffects
             var audio = AudioManager.instance;
             if (audio != null)
             {
-                foreach (var call in effects.Sounds.Where(c => c != null)) audio.Play(call, at, false);
+                foreach (var call in effects.Sounds.Where(c => c != null))
+                {
+                    if (volume <= 0f) continue;
+
+                    var played = audio.Play(call, at, false);
+                    if (volume < 1f && played?.AudioSource is { } source) source.volume *= volume;
+                }
             }
 
             foreach (var visual in effects.Visuals) PoolManager.instance?.GetPooledObject(visual, at, facing);

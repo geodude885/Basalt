@@ -48,6 +48,7 @@ internal class BattleController(ActorsRegistry actors, JsonFileRepository<BestSc
     private readonly MoveLock _moves = new();
     private readonly StructureSweeper _sweeper = new();
     private readonly BattlePlayer _player = new();
+    private readonly StructureSoundVolumes _sounds = new();
 
     public event Action<BattleResult>? Finished;
 
@@ -123,6 +124,7 @@ internal class BattleController(ActorsRegistry actors, JsonFileRepository<BestSc
         _player.RestoreInvincibility();
         if (Run.State == BattleState.Running && Run.Request.Mode != BattleMode.Record) BattlePlayer.ResetHealth();
         Visuals.End();
+        _sounds.Restore();
         actors.DespawnAll();
         _projectiles.Clear();
         _arena.Destroy();
@@ -144,6 +146,7 @@ internal class BattleController(ActorsRegistry actors, JsonFileRepository<BestSc
     {
         // Everything built in the old scene went with it, your player too.
         Visuals.End();
+        _sounds.Restore();
         _moves.Forget();
         _projectiles.Forget();
         _arena.Forget();
@@ -344,6 +347,9 @@ internal class BattleController(ActorsRegistry actors, JsonFileRepository<BestSc
             }
             : chart);
 
+        _sounds.Apply(chart.Sounds);
+        _projectiles.UseSounds(chart.Sounds);
+
         Run.StartedAt = Time.time;
 
         if (Music.Loading) Logger.Warning($"[Music.Late] still loading after {MusicDecodeTimeoutSeconds}s - playing without music");
@@ -446,6 +452,7 @@ internal class BattleController(ActorsRegistry actors, JsonFileRepository<BestSc
         if (run.Request.Mode != BattleMode.Record) BattlePlayer.ResetHealth();
         Visuals.FireEvent(survived ? "survived" : "defeated", BattlePlayer.Head, 1f, 2f);
         Visuals.End();
+        _sounds.Restore();
 
         var scoreKey = run.Request.GameMode.SavesScores() ? run.Request.ScoreKey : null;
         var previousBest = scoreKey == null ? null : scores.Get(scoreKey);

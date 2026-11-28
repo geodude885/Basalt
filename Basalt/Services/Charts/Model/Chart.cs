@@ -15,6 +15,7 @@ public record Chart(
 
     public ChartInfo Info { get; init; } = ChartInfo.None;
     public Rules Rules { get; init; } = Rules.Default;
+    public StructureSounds Sounds { get; init; } = StructureSounds.Default;
 
     public ArenaSpec Arena { get; init; } = ArenaSpec.Default;
     public PlayerZone PlayerZone { get; init; } = PlayerZone.For(Lane.Default);
@@ -56,6 +57,7 @@ public record Chart(
             Cover = dto.Cover?.Trim(),
             PlayerZone = PlayerZone.From(dto, lane),
             Rules = Rules.From(dto),
+            Sounds = StructureSounds.From(dto),
             Performances = ActorPerformance.AllFrom(dto, defaultActorId, tempo),
             Tempo = tempo,
             Shaders = ShaderCue.AllFrom(dto, tempo),

@@ -20,6 +20,7 @@ internal class ChartValidator(ChartDto dto)
             .Concat(ValidateCover())
             .Concat(ValidateMusic())
             .Concat(ValidateRules())
+            .Concat(ValidateSounds())
             .Concat(ValidateActors())
             .Concat(ValidatePhases())
             .Concat(ValidateEvents())
@@ -120,6 +121,16 @@ internal class ChartValidator(ChartDto dto)
 
         if (music.Volume is < 0f or > 1f)
             yield return "music.volume must be 0 to 1";
+    }
+
+    private IEnumerable<string> ValidateSounds()
+    {
+        if (dto.Sounds is not { } sounds) yield break;
+
+        foreach ((var name, var volume) in new[] { ("spawn", sounds.Spawn), ("slide", sounds.Slide), ("flight", sounds.Flight), ("grounded", sounds.Grounded) })
+        {
+            if (volume is < 0f or > 1f) yield return $"sounds.{name} must be 0 to 1";
+        }
     }
 
     private IEnumerable<string> ValidateRules()

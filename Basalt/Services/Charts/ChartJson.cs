@@ -48,6 +48,7 @@ internal class ChartDto
     public List<PerformanceDto>? Performances { get; set; }
     public PlayerZoneDto? PlayerZone { get; set; }
     public RulesDto? Rules { get; set; }
+    public SoundsDto? Sounds { get; set; }
     public LaneDto? Lane { get; set; }
     public double? Bpm { get; set; }
     public List<BpmChangeDto>? BpmChanges { get; set; }
@@ -95,6 +96,14 @@ internal class RulesDto
     public string? PlayerSpawns { get; set; }
     public double? BreakStillAfter { get; set; }
     public bool? BreakBehind { get; set; }
+}
+
+internal class SoundsDto
+{
+    public float? Spawn { get; set; }
+    public float? Slide { get; set; }
+    public float? Flight { get; set; }
+    public float? Grounded { get; set; }
 }
 
 internal class PerformanceDto
